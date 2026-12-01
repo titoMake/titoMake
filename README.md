@@ -30,7 +30,7 @@ Plugin development (user auto-delete, IAM-ULP bridge), server operations, LMS in
 
 | Category | Technologies |
 |----------|-------------|
-| **Languages** | TypeScript, Python, PHP, JavaScript, Bash, PowerShell, SQL |
+| **Languages** | TypeScript, Python, C, C++, C#, Rust, PHP, JavaScript, Bash, PowerShell, SQL |
 | **Frontend** | React 19, Next.js 16, Three.js, R3F, WebGL/GLSL, CSS/SCSS |
 | **Backend** | Node.js, Python (FastAPI, MCP), PHP, GraphQL |
 | **Infrastructure** | Docker, Kubernetes (k3s), nginx, Cloudflare Tunnels, launchd, systemd |
