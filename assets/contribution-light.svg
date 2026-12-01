@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" fill="none">
+  <rect width="800" height="200" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="24" y="36" font-family="'JetBrains Mono', monospace" font-size="14" fill="#1a7f37">❯</text>
+  <text x="42" y="36" font-family="'JetBrains Mono', monospace" font-size="14" fill="#1f2328">git log --visualize</text>
+  <text x="24" y="70" font-family="'JetBrains Mono', monospace" font-size="13" fill="#656d76">Generating 3D contribution graph via GitHub Actions...</text>
+  <text x="24" y="92" font-family="'JetBrains Mono', monospace" font-size="12" fill="#656d76">First run will populate this section automatically.</text>
+</svg>

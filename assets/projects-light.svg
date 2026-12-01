@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" fill="none">
+<rect width="800" height="300" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="24" y="28" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="14" fill="#1a7f37">❯</text>
+<text x="42" y="28" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="14" fill="#1f2328">tree ./projects --depth=1</text>
+<text x="24" y="56" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1a7f37">projects/</text>
+<text x="24" y="74" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1f2328">├── fsu-connect</text>
+<text x="24" y="92" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="normal" fill="#656d76">│   University platform — Moodle, WordPress, Opencast, Tobira, GraphQL, k3s</text>
+<text x="24" y="110" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1f2328">├── exchange-mcp</text>
+<text x="24" y="128" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="normal" fill="#656d76">│   MCP server — Exchange/Outlook, 12 tools, EWS, IMAP, launchd</text>
+<text x="24" y="146" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1f2328">├── mercury-remote</text>
+<text x="24" y="164" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="normal" fill="#656d76">│   WebSocket relay — Cloudflare Tunnel, P2P, multi-platform</text>
+<text x="24" y="182" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1f2328">├── tito-portfolio</text>
+<text x="24" y="200" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="normal" fill="#656d76">│   Next.js 16 — React 19, Three.js, 65k GPU shader particles</text>
+<text x="24" y="218" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="bold" fill="#1f2328">└── 3d-models</text>
+<text x="24" y="236" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', 'Consolas', monospace" font-size="12" font-weight="normal" fill="#656d76">    Parametric CAD — SolidCraft, drone frames, fan adapters</text>
+</svg>
