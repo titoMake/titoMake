@@ -2,7 +2,6 @@ name: Update Profile Assets
 
 on:
   schedule:
-    # Run daily at 03:17 UTC (odd time to avoid GitHub Actions load peaks)
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
@@ -17,9 +16,9 @@ permissions:
 jobs:
   update-assets:
     runs-on: ubuntu-latest
+    name: generate-github-profile-3d-contrib
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -29,82 +28,50 @@ jobs:
       - name: Generate static SVG assets
         run: python3 scripts/generate-assets.py
 
-      - name: Set up Node.js for 3D contrib
+      - name: Generate 3D contribution graph
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Set up Node.js for SVG customization
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Clone github-profile-3d-contrib
+      - name: Recolor contribution SVGs to match design system
         run: |
-          git clone --depth 1 https://github.com/yoshi389111/github-profile-3d-contrib.git /tmp/3d-contrib
-          cd /tmp/3d-contrib
-          npm ci
+          node scripts/recolor-contrib.js \
+            --dark-bg "#0d1117" \
+            --dark-surface "#161b22" \
+            --dark-border "#30363d" \
+            --dark-accent "#6ee7a0" \
+            --dark-text "#8b949e" \
+            --light-bg "#ffffff" \
+            --light-surface "#f6f8fa" \
+            --light-border "#d0d7de" \
+            --light-accent "#1a7f37" \
+            --light-text "#656d76" \
+            --output-dark assets/contribution-dark.svg \
+            --output-light assets/contribution-light.svg \
+            --input-dark profile-3d-contrib.svg \
+            --input-light profile-3d-contrib-light.svg || true
 
-      - name: Generate 3D contribution graph
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: titoMake
+      - name: Fallback copy generated SVGs
         run: |
-          cd /tmp/3d-contrib
-          # Dark mode variant
-          node dist/index.js --github titoMake --token "$GITHUB_TOKEN" \
-            --background "#0d1117" \
-            --edge "#30363d" \
-            --facet "#161b22" \
-            --text "#8b949e" \
-            --level0 "#161b22" \
-            --level1 "#0e4429" \
-            --level2 "#006d32" \
-            --level3 "#26a641" \
-            --level4 "#6ee7a0" \
-            --output /tmp/contrib-dark.svg
-
-          # Light mode variant
-          node dist/index.js --github titoMake --token "$GITHUB_TOKEN" \
-            --background "#ffffff" \
-            --edge "#d0d7de" \
-            --facet "#f6f8fa" \
-            --text "#656d76" \
-            --level0 "#f6f8fa" \
-            --level1 "#9be9a8" \
-            --level2 "#40c463" \
-            --level3 "#30a14e" \
-            --level4 "#216e39" \
-            --output /tmp/contrib-light.svg
-
-      - name: Copy contribution SVGs to assets
-        run: |
-          if [ -f /tmp/contrib-dark.svg ]; then
-            cp /tmp/contrib-dark.svg assets/contribution-dark.svg
+          if [ ! -f assets/contribution-dark.svg ] && [ -f profile-3d-contrib.svg ]; then
+            cp profile-3d-contrib.svg assets/contribution-dark.svg
           fi
-          if [ -f /tmp/contrib-light.svg ]; then
-            cp /tmp/contrib-light.svg assets/contribution-light.svg
+          if [ ! -f assets/contribution-light.svg ] && [ -f profile-3d-contrib-light.svg ]; then
+            cp profile-3d-contrib-light.svg assets/contribution-light.svg
           fi
-
-      - name: Create placeholder contribution SVGs if missing
-        run: |
-          if [ ! -f assets/contribution-dark.svg ]; then
-            cat > assets/contribution-dark.svg << 'PLACEHOLDER'
-            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" fill="none">
-              <rect width="800" height="200" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-              <text x="400" y="100" text-anchor="middle" font-family="monospace" font-size="14" fill="#8b949e">git log --visualize  (generating...)</text>
-            </svg>
-            PLACEHOLDER
-          fi
-          if [ ! -f assets/contribution-light.svg ]; then
-            cat > assets/contribution-light.svg << 'PLACEHOLDER'
-            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" fill="none">
-              <rect width="800" height="200" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-              <text x="400" y="100" text-anchor="middle" font-family="monospace" font-size="14" fill="#656d76">git log --visualize  (generating...)</text>
-            </svg>
-            PLACEHOLDER
-          fi
+          ls -la *.svg assets/*.svg 2>/dev/null || true
 
       - name: Commit and push
         run: |
           git config user.name "titoMake"
           git config user.email "363703990+titoMake@users.noreply.github.com"
-          git add assets/ README.md
+          git add assets/ README.md profile-3d-contrib*.svg 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
